@@ -1,0 +1,177 @@
+{% extends 'web/base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <h1>Welcome to Mini CRM</h1>
+    <p class="lead">Manage your customers efficiently.</p>
+    
+    {% if user.is_authenticated %}
+        <div class="hero-section mt-5">
+            <div class="p-5 mb-4 bg-light rounded-3 shadow-lg" style="background: rgba(255, 255, 255, 0.9);">
+                <div class="container-fluid py-5">
+                  <h2 class="display-6 fw-bold text-dark">👋 Hello, {{ user.username }}!</h2>
+                  <p class="col-md-8 mx-auto fs-5 text-muted">You're successfully logged in. Welcome to your CRM dashboard!</p>
+                  <div class="mt-4">
+                    <p class="text-muted">🎉 Thank you for using Mini CRM</p>
+                  </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="hero-section">
+            <div class="p-5 mb-4 bg-light rounded-3 shadow-lg" style="background: rgba(255, 255, 255, 0.9);">
+                <div class="container-fluid py-5">
+                  <h1 class="display-5 fw-bold text-dark">Welcome to Mini CRM</h1>
+                  <p class="col-md-8 fs-4 text-muted">A simple yet powerful tool to manage your customer relationships efficiently. Track leads, manage contacts, and grow your business.</p>
+                  
+                  <!-- Feature Badges -->
+                  <div class="mb-4">
+                    <span class="badge-custom">🚀 Fast Setup</span>
+                    <span class="badge-custom">🔒 Secure</span>
+                    <span class="badge-custom">✨ Modern UI</span>
+                    <span class="badge-custom">📱 Responsive</span>
+                  </div>
+
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'signup' %}" class="btn btn-primary btn-lg px-4 me-md-2">Get Started</a>
+                    <a href="{% url 'login' %}" class="btn btn-secondary btn-lg px-4">Login</a>
+                  </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <p class="stat-label">Secure</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <p class="stat-label">Access</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <p class="stat-label">Possibilities</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <span class="stat-number">⚡</span>
+                            <p class="stat-label">Fast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row align-items-md-stretch">
+                <div class="col-md-6 mb-3">
+                  <div class="feature-card h-100 p-5 text-white bg-dark rounded-3 shadow">
+                    <h2>Easy Management</h2>
+                    <p>Keep all your customer data in one place. Add, view, and manage records with ease.</p>
+                    <button class="btn btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#easyManagementModal">Learn More</button>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <div class="feature-card h-100 p-5 bg-light border rounded-3 shadow-sm" style="background: rgba(255,255,255,0.8);">
+                    <h2 class="text-dark">Secure & Fast</h2>
+                    <p class="text-muted">Built with Django, ensuring your data is secure and the application is fast.</p>
+                    <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#secureModal">View Details</button>
+                  </div>
+                </div>
+              </div>
+        </div>
+
+        <!-- Easy Management Modal -->
+        <div class="modal fade" id="easyManagementModal" tabindex="-1" aria-labelledby="easyManagementModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <div class="modal-header border-0">
+                <h5 class="modal-title text-white fw-bold" id="easyManagementModalLabel">✨ Easy Management Features</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body text-white">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>📊 Dashboard View</h5>
+                      <p class="small">See all your customers at a glance with our intuitive dashboard</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>➕ Quick Add</h5>
+                      <p class="small">Add new customers in seconds with our streamlined form</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>🔍 Smart Search</h5>
+                      <p class="small">Find any customer record instantly</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>📱 Responsive Design</h5>
+                      <p class="small">Manage your CRM from any device, anywhere</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer border-0">
+                <a href="{% url 'signup' %}" class="btn btn-light btn-lg">Get Started Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secure & Fast Modal -->
+        <div class="modal fade" id="secureModal" tabindex="-1" aria-labelledby="secureModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);">
+              <div class="modal-header border-0">
+                <h5 class="modal-title text-white fw-bold" id="secureModalLabel">🔒 Security & Performance</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body text-white">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>🛡️ Advanced Security</h5>
+                      <p class="small">Industry-standard encryption and authentication</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>⚡ Lightning Fast</h5>
+                      <p class="small">Built on Django for optimal performance</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>💾 Reliable Storage</h5>
+                      <p class="small">Your data is safely stored and backed up</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-3 bg-white bg-opacity-10 rounded">
+                      <h5>🔐 User Privacy</h5>
+                      <p class="small">We respect your privacy and protect your information</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer border-0">
+                <a href="{% url 'signup' %}" class="btn btn-light btn-lg">Join Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
